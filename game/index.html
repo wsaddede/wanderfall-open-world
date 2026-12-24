@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Wanderfall — an open-world courier adventure</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #10222b; font-family: Georgia, "Times New Roman", serif;
+    -webkit-user-select: none; user-select: none; touch-action: none;
+  }
+  #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(120% 120% at 50% 30%, #1d3d4a 0%, #0b1c24 70%); }
+  canvas { display: block; box-shadow: 0 18px 60px rgba(0,0,0,.55); border-radius: 6px; background: #79a85b; }
+  .touch { position: fixed; z-index: 5; display: none; gap: 8px; }
+  .touch button {
+    width: 58px; height: 58px; border-radius: 50%; border: 2px solid rgba(255,255,255,.65);
+    background: rgba(16,34,43,.55); color: #fff7e0; font: bold 17px Georgia, serif;
+    touch-action: none; -webkit-tap-highlight-color: transparent;
+  }
+  .touch button:active { background: rgba(214,164,65,.75); }
+  #pad { left: 14px; bottom: 14px; grid-template-columns: 58px 58px 58px; grid-template-rows: 58px 58px; }
+  #pad .up { grid-column: 2; } #pad .left { grid-column: 1; grid-row: 2; }
+  #pad .down { grid-column: 2; grid-row: 2; } #pad .right { grid-column: 3; grid-row: 2; }
+  #acts { right: 14px; bottom: 14px; flex-direction: column; }
+  @media (pointer: coarse) { .touch { display: grid; } #acts { display: flex; } }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="1280" height="720"></canvas></div>
+<div class="touch" id="pad">
+  <button class="up" data-key="KeyW" aria-label="Move up">&#9650;</button>
+  <button class="left" data-key="KeyA" aria-label="Move left">&#9664;</button>
+  <button class="down" data-key="KeyS" aria-label="Move down">&#9660;</button>
+  <button class="right" data-key="KeyD" aria-label="Move right">&#9654;</button>
+</div>
+<div class="touch" id="acts">
+  <button data-key="KeyE" aria-label="Talk or deliver">E</button>
+  <button data-key="KeyF" aria-label="Enter or leave vehicle">F</button>
+  <button data-key="KeyM" aria-label="Map">MAP</button>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
